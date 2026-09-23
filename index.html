@@ -1,56 +1,91 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field Master</title>
+<meta name="description" content="Measure, calculate and log, right on site">
+<meta property="og:title" content="Field Master">
+<meta property="og:description" content="Measure, calculate and log, right on site">
+<meta property="og:image" content="assets/icon.png">
 <style>
-:root { color-scheme: light; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-       max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; line-height: 1.65; color: #2c2c2e;
-       background: #fdfaf5; }
-header { text-align: center; margin-bottom: 36px; }
-h1 { font-size: 1.9em; margin: 0 0 6px; letter-spacing: -0.5px; }
-.tagline { color: #6b6b70; margin: 0; font-size: 1.02em; }
-h2 { font-size: 1.05em; margin: 2.2em 0 0.6em; }
-ul { padding-left: 1.2em; }
-li { margin: 0.3em 0; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 8px; }
-.links a { flex: 1 1 180px; text-align: center; text-decoration: none; padding: 13px 16px;
-           border-radius: 12px; background: #5c9ee8; color: #fff; font-weight: 600; }
-.links a.secondary { background: #eceff3; color: #2c2c2e; }
-footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid #e6e2da; color: #85858a; font-size: 0.88em; }
-a { color: #3d7fd0; }
+  :root { --a: #3E8EF7; --ink: #33302C; --sub: #6F675E; --card: rgba(255,255,255,.72); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+         color: var(--ink); background: linear-gradient(170deg, #FFF8E3 0%, #DFEEFF 100%); min-height: 100vh; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 26px 20px 72px; }
+  .langbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin-bottom: 18px; }
+  .langbar button { border: 0; background: var(--card); color: var(--sub); border-radius: 999px;
+                     padding: 6px 12px; font-size: .82rem; cursor: pointer; }
+  .langbar button[aria-pressed="true"] { background: var(--a); color: #fff; font-weight: 700; }
+  header { text-align: center; }
+  .icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 12px 30px rgba(40,30,20,.18); }
+  h1 { font-size: 2.3rem; margin: 22px 0 10px; letter-spacing: -0.5px; }
+  .tag { font-size: 1.12rem; color: var(--sub); margin: 0 auto 26px; max-width: 30em; line-height: 1.5; }
+  .cta { display: inline-block; background: var(--a); color: #fff; text-decoration: none; font-weight: 700;
+          padding: 15px 34px; border-radius: 999px; box-shadow: 0 8px 20px rgba(40,30,20,.16); }
+  .cta:hover { filter: brightness(1.06); }
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 44px 4px 8px; scroll-snap-type: x mandatory; }
+  .shots img { width: 250px; flex: 0 0 auto; border-radius: 18px; box-shadow: 0 10px 26px rgba(40,30,20,.16); scroll-snap-align: center; background: #fff; }
+  .feats { display: grid; gap: 14px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .feat { background: var(--card); border-radius: 20px; padding: 22px 20px; }
+  .feat h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .feat p { margin: 0; color: var(--sub); font-size: .96rem; line-height: 1.55; }
+  .note { text-align: center; margin-top: 30px; color: var(--sub); font-size: .88rem; }
+  footer { margin-top: 42px; text-align: center; color: var(--sub); font-size: .9rem; line-height: 1.9; }
+  footer a { color: var(--a); text-decoration: none; margin: 0 10px; font-weight: 600; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Field Master</h1>
-  <p class="tagline">현장에서 바로 계산하고, 측정하고, 기록하세요</p>
-</header>
-
-<p>Field Master는 현장에서 자주 필요한 도구를 하나로 모은 iOS 앱입니다. 공학계산기, 카메라 거리 측정, 수평계, 계산과 측정 기록 저장을 한 앱에서 사용할 수 있습니다.</p>
-
-<h2>주요 기능</h2>
-<ul>
-  <li>공학계산기: 삼각함수와 역삼각함수, 제곱, 역수, 팩토리얼, 퍼센트, 계산 기록</li>
-  <li>거리 측정: 카메라로 두 지점 사이의 거리를 재고 단위를 바꿔 확인</li>
-  <li>수평계: 앞뒤와 좌우 기울기를 한눈에, 수평이 맞으면 진동으로 알림</li>
-  <li>기록: 계산과 측정 결과를 저장하고 검색하거나 CSV로 내보내기</li>
-</ul>
-
-<h2>측정값 안내</h2>
-<p>거리 측정과 수평계는 현장에서 빠르게 확인하는 참고용 간이 도구입니다. 정밀한 수치가 필요한 작업에는 줄자나 전문 장비로 한 번 더 확인해 주세요.</p>
-
-<div class="links">
-  <a href="https://apps.apple.com/app/id6802022573">App Store에서 보기</a>
-  <a class="secondary" href="privacy.html">개인정보처리방침</a>
-  <a class="secondary" href="support.html">지원 및 문의</a>
+<div class="wrap">
+  <nav class="langbar"><button type="button" data-lang="en">English</button><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="zh-Hans">简体</button><button type="button" data-lang="zh-Hant">繁體</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button></nav>
+  <header>
+    <img class="icon" src="assets/icon.png" alt="Field Master">
+    <h1>Field Master</h1>
+    <p class="tag" data-en="Measure, calculate and log, right on site" data-ko="현장에서 재고, 계산하고, 기록하는 도구" data-ja="現場で測って、計算して、記録する" data-zh-Hans="在现场测量、计算和记录" data-zh-Hant="在現場測量、計算和紀錄" data-es="Mide, calcula y registra en la obra" data-fr="Mesurez, calculez et notez sur le terrain">Measure, calculate and log, right on site</p>
+    <a class="cta" href="https://apps.apple.com/app/id6802022573" data-en="Get it on the App Store" data-ko="App Store에서 받기" data-ja="App Storeで入手" data-zh-Hans="在 App Store 下载" data-zh-Hant="在 App Store 下載" data-es="Consíguela en el App Store" data-fr="Télécharger sur l&#x27;App Store">Get it on the App Store</a>
+  </header>
+  <div class="shots"><img src="assets/shot1-en.jpg" alt="Field Master" loading="lazy" data-src-en="assets/shot1-en.jpg" data-src-ko="assets/shot1-ko.jpg" data-src-ja="assets/shot1-ja.jpg" data-src-zh-Hans="assets/shot1-zh-Hans.jpg" data-src-zh-Hant="assets/shot1-zh-Hant.jpg" data-src-es="assets/shot1-es.jpg" data-src-fr="assets/shot1-fr.jpg"><img src="assets/shot2-en.jpg" alt="Field Master" loading="lazy" data-src-en="assets/shot2-en.jpg" data-src-ko="assets/shot2-ko.jpg" data-src-ja="assets/shot2-ja.jpg" data-src-zh-Hans="assets/shot2-zh-Hans.jpg" data-src-zh-Hant="assets/shot2-zh-Hant.jpg" data-src-es="assets/shot2-es.jpg" data-src-fr="assets/shot2-fr.jpg"><img src="assets/shot3-en.jpg" alt="Field Master" loading="lazy" data-src-en="assets/shot3-en.jpg" data-src-ko="assets/shot3-ko.jpg" data-src-ja="assets/shot3-ja.jpg" data-src-zh-Hans="assets/shot3-zh-Hans.jpg" data-src-zh-Hant="assets/shot3-zh-Hant.jpg" data-src-es="assets/shot3-es.jpg" data-src-fr="assets/shot3-fr.jpg"></div>
+  <div class="feats"><div class="feat"><h3 data-en="Measure with your camera" data-ko="카메라로 재세요" data-ja="カメラで測る" data-zh-Hans="用相机来测量" data-zh-Hant="用相機來測量" data-es="Mide con la cámara" data-fr="Mesurez avec l&#x27;appareil photo">Measure with your camera</h3><p data-en="Distance and volume in AR, right on site" data-ko="AR로 거리와 부피를 현장에서 바로" data-ja="ARで距離と体積を、その場で" data-zh-Hans="用AR在现场测距离和体积" data-zh-Hant="用AR在現場測距離和體積" data-es="Distancia y volumen en RA, en el mismo lugar" data-fr="Distance et volume en RA, sur place">Distance and volume in AR, right on site</p></div><div class="feat"><h3 data-en="A real scientific calculator" data-ko="제대로 된 공학용 계산기" data-ja="本格的な関数電卓" data-zh-Hans="真正的科学计算器" data-zh-Hant="真正的工程計算機" data-es="Una calculadora científica de verdad" data-fr="Une vraie calculatrice scientifique">A real scientific calculator</h3><p data-en="Trig, logs and roots, with copy and save" data-ko="삼각함수, 로그, 제곱근에 복사와 저장까지" data-ja="三角関数、対数、平方根。コピーと保存も" data-zh-Hans="三角函数、对数、开方，还能复制和保存" data-zh-Hant="三角函數、對數、開方，還能複製和儲存" data-es="Trigonometría, logaritmos y raíces, con copiar y guardar" data-fr="Trigonométrie, logarithmes et racines, avec copie et sauvegarde">Trig, logs and roots, with copy and save</p></div><div class="feat"><h3 data-en="Put the phone down to start" data-ko="폰을 내려놓으면 시작" data-ja="置くだけでスタート" data-zh-Hans="放下手机就开始" data-zh-Hant="放下手機就開始" data-es="Deja el teléfono y empieza" data-fr="Posez le téléphone, ça démarre">Put the phone down to start</h3><p data-en="A quick timer that starts from how you place it" data-ko="놓는 자세로 시작하는 퀵 타이머" data-ja="置き方で始まるクイックタイマー" data-zh-Hans="按摆放姿势启动的快捷计时器" data-zh-Hant="依擺放姿勢啟動的快速計時器" data-es="Un temporizador que arranca según cómo lo colocas" data-fr="Un minuteur qui se lance selon la position">A quick timer that starts from how you place it</p></div></div>
+  <p class="note" data-en="Free, with ads. No account needed." data-ko="무료이며 광고가 있습니다. 계정이 필요 없습니다." data-ja="無料（広告あり）。アカウントは不要です。" data-zh-Hans="免费，含广告。无需注册账号。" data-zh-Hant="免費，含廣告。無需註冊帳號。" data-es="Gratis, con anuncios. Sin cuenta." data-fr="Gratuit, avec publicités. Sans compte.">Free, with ads. No account needed.</p>
+  <footer>
+    <a href="privacy.html" data-en="Privacy Policy" data-ko="개인정보처리방침" data-ja="プライバシーポリシー" data-zh-Hans="隐私政策" data-zh-Hant="隱私權政策" data-es="Política de privacidad" data-fr="Politique de confidentialité">Privacy Policy</a>
+    <a href="support.html" data-en="Support" data-ko="고객 지원" data-ja="サポート" data-zh-Hans="支持" data-zh-Hant="支援" data-es="Soporte" data-fr="Assistance">Support</a>
+    <a href="https://apps.apple.com/developer/bumjoon-lee/id6801095554" data-en="More apps" data-ko="다른 앱 보기" data-ja="ほかのアプリ" data-zh-Hans="更多应用" data-zh-Hant="更多App" data-es="Más apps" data-fr="Autres apps">More apps</a>
+    <div style="margin-top:14px">Bumjoon Lee &middot; mall77@naver.com<br>&copy; 2026 Bumjoon Lee</div>
+  </footer>
 </div>
-
-<footer>
-  문의: <a href="mailto:mall77@naver.com">mall77@naver.com</a><br>
-  © 2026 Bumjoon Lee. All rights reserved.
-</footer>
+<script>
+  var LANGS = ["en", "ko", "ja", "zh-Hans", "zh-Hant", "es", "fr"];
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".shots img").forEach(function (im) {
+      var v = im.getAttribute("data-src-" + lang) || im.getAttribute("data-src-en");
+      if (v) im.src = v;
+    });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      var v = el.getAttribute("data-" + lang) || el.getAttribute("data-en");
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll(".langbar button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  function detect() {
+    try { var s = localStorage.getItem("lang"); if (s && LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    var n = (navigator.language || "en").toLowerCase();
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return (n.indexOf("tw") > 0 || n.indexOf("hk") > 0 || n.indexOf("hant") > 0) ? "zh-Hant" : "zh-Hans";
+    if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("fr") === 0) return "fr";
+    return "en";
+  }
+  document.querySelectorAll(".langbar button").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.lang); });
+  });
+  apply(detect());
+</script>
 </body>
 </html>
